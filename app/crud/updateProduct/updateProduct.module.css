@@ -1,0 +1,125 @@
+/* ===== PAGE CENTERING ===== */
+
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f7f7f7, #ececec);
+  padding: 20px;
+}
+
+/* ===== CARD CONTAINER ===== */
+
+.formWrapper {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.formWrapper:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== TITLE ===== */
+
+.title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* ===== FORM LAYOUT ===== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== LABEL ===== */
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* ===== INPUT ===== */
+
+.input,
+.textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #d4af7a;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 122, 0.2);
+  outline: none;
+}
+
+/* ===== PRIMARY BUTTON ===== */
+
+.button {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #d4af7a, #c49b5f);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 122, 0.4);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== CANCEL BUTTON ===== */
+
+.cancelBtn {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: #d4af7a;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.cancelBtn:hover {
+  text-decoration: underline;
+}
+
+/* ===== LINK TEXT ===== */
+
+.linkText {
+  text-align: center;
+  font-size: 13px;
+}

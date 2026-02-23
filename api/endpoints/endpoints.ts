@@ -3,6 +3,9 @@ export const endpoints = {
     signIn: "/auth/login",
     signUp: "/auth/register",
     otp: `auth/verify-otp`,
+    updatePassword:`auth/update-password`,
+    resetEmail : `/auth/reset-password-link`,
+    resetLink : `/auth/reset-password`,
   },
   product: {
     createProduct: `api/post/create`,
@@ -17,6 +20,9 @@ export const endpoint = [
   endpoints.auth.signIn,
   endpoints.auth.signUp,
   endpoints.auth.otp,
+  endpoints.auth.updatePassword,
+  endpoints.auth.resetEmail,
+  endpoints.auth.resetLink,
 
   //product endpoints
   endpoints.product.createProduct,

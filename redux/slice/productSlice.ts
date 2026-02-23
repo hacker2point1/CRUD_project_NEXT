@@ -1,7 +1,6 @@
 "use client";
 
 import AxiosInstance from "@/api/axios/axios";
-import axiosInstance from "@/api/axios/axios";
 import { endpoints } from "@/api/endpoints/endpoints";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { toast } from "sonner";
@@ -9,8 +8,8 @@ import { toast } from "sonner";
 const initialState = {
   productList: [],
   search : "",
-  loading : "false"
-  
+  loading : false,
+  singleProduct : null
 };
 export const createProduct = createAsyncThunk(
   "createProduct",
@@ -28,7 +27,14 @@ export const getProductList = createAsyncThunk("getProductList", async () => {
   return response.data;
 });
 
-
+// add single product
+export const getSingleProduct = createAsyncThunk(
+  "getSingleProduct",
+  async(id)=>{
+    const response = await AxiosInstance.get(`/api/product/${id}`)
+    return response.data
+  }
+)
 export const deleteProduct = createAsyncThunk(
   "deleteProduct",
   async ( id ) => {
@@ -102,6 +108,18 @@ const productSlice = createSlice({
         toast.error("Failed to fetch products");
       })
 
+      // add single product
+      .addCase(getSingleProduct.pending,(state,{payload})=>{
+        state.loading = true
+      })
+      .addCase(getSingleProduct.fulfilled,(state,{payload})=>{
+        state.loading = false
+        state.singleProduct = payload.data
+      })
+      .addCase(getSingleProduct.rejected,(state,{payload})=>{
+        state.loading = true
+      })
+
       //delete product
       .addCase(deleteProduct.pending,(state, {payload})=>{
 
@@ -125,12 +143,15 @@ const productSlice = createSlice({
       .addCase(updateProduct.fulfilled,(state, {payload})=>{
           if (payload.status === true) {
           const index = state.productList.findIndex(
-            (p) => p._id === payload.data._id
+            (p) => p._id === payload.data._id,
+            toast.success(payload.message)
           );
           if (index !== -1) state.productList[index] = payload.data;
         }
       })
-      .addCase(updateProduct.rejected,(state,  {payload})=>{})
+      .addCase(updateProduct.rejected,(state,  {payload})=>{
+        toast.error(payload.message)
+      })
   },
 });
 

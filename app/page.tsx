@@ -1,13 +1,14 @@
 "use client"
-import Image from "next/image";
-
-
+// import AuthToggle from "@/component/authToggle/authToggle";
+import WelcomePage from "@/component/welcomePage/welcomePage";
 export default function Home() {
-   
-  const welcomeEmail = localStorage.getItem("email");
+
+
   return (
     <>
-    <h1 >Welcome {welcomeEmail}</h1>
+      <WelcomePage />
+    
+
     </>
   );
 }

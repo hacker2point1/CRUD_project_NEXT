@@ -5,7 +5,7 @@ import productSlice from "../slice/productSlice";
 
 const store = configureStore({
   reducer: {
-    auth: authSlice.reducer,
+    auth: authSlice,
     product: productSlice.reducer,
   },
 });

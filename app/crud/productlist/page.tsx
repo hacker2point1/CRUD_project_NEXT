@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Autocomplete, TextField } from "@mui/material";
-
+import styles from "../productlist/productList.module.css"
 import { deleteProduct, getProductList, searchData } from "@/redux/slice/productSlice";
 import { toast } from "sonner";
 import Swal from "sweetalert2";
@@ -43,71 +43,73 @@ export default function ProductListPage() {
   );
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Product List</h1>
+  <div className={styles.pageWrapper}>
+    <div className={styles.container}>
+      <h1 className={styles.title}>Product List</h1>
 
-      <Autocomplete
-        options={productList}
-        sx={{ width: 300 }}
-        getOptionLabel={(option) => option.title}
-        renderInput={(params) => (
-          <TextField {...params} label="Search Product" />
-        )}
-        onInputChange={(event, value) => {
-          dispatch(searchData(value));
-        }}
-      />
+      <div className={styles.searchWrapper}>
+        <Autocomplete
+          options={productList}
+          sx={{ width: 300 }}
+          getOptionLabel={(option) => option.title}
+          renderInput={(params) => (
+            <TextField {...params} label="Search Product" />
+          )}
+          onInputChange={(event, value) => {
+            dispatch(searchData(value));
+          }}
+        />
+      </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Subtitle</th>
-            <th>Content</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {filteredList.map((item, index) => (
-            <tr
-              key={item._id}
-              style={{
-                background: index % 2 === 0 ? "#E3F2FD" : "#FFF9C4",
-              }}
-            >
-              <td>{item.title}</td>
-              <td>{item.subtitle}</td>
-              <td>{item.content}</td>
-              <td>
-                {/* <Link href={`/crud/updateproduct/${item._id}`}>
-                  Update
-                </Link> */}
-                {/* <button onClick={()=>router.push(`/api/post/update/${item._id}`)}>
-                  update
-                </button> */}
-                 {/* <Link {`/api/post/updateData/${item._id}`}>Update</Link> */}
-                 <Link style={{ textDecoration: "none",  marginRight: "10px" }} href={`/crud/updateProduct/${item._id}`}>
-                    Update
-                  </Link>
-                &nbsp;|&nbsp;
-                  <button
-                    style={{ color: "red", cursor: "pointer" }}
-                    onClick={() => handleDelete(item._id)}
-                  >
-                    Delete
-                  </button>
-              </td>
+      <div className={styles.tableCard}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Subtitle</th>
+              <th>Content</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
 
-      <button onClick={() => router.push("/crud/createproduct")}>
-        Add more products
+          <tbody>
+            {filteredList.map((item) => (
+              <tr key={item._id}>
+                <td>{item.title}</td>
+                <td>{item.subtitle}</td>
+                <td>{item.content}</td>
+                <td>
+                  <div className={styles.actions}>
+                    <Link
+                      href={`/crud/updateProduct/${item._id}`}
+                      className={styles.updateBtn}
+                    >
+                      Update
+                    </Link>
+
+                    <button
+                      className={styles.deleteBtn}
+                      onClick={() => handleDelete(item._id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <button
+        onClick={() => router.push("/crud/createproduct")}
+        className={styles.addBtn}
+      >
+        Add More Products
       </button>
     </div>
-  );
+  </div>
+);
 }
 
 

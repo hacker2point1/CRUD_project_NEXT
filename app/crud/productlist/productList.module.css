@@ -1,0 +1,132 @@
+/* ===== PAGE BACKGROUND ===== */
+
+.pageWrapper {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f7f7f7, #ececec);
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ===== TITLE ===== */
+
+.title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* ===== SEARCH WRAPPER ===== */
+
+.searchWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* ===== TABLE CARD ===== */
+
+.tableCard {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+/* ===== TABLE ===== */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: linear-gradient(135deg, #d4af7a, #c49b5f);
+  color: #fff;
+}
+
+.table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Hover effect */
+
+.table tbody tr:hover {
+  background: rgba(212, 175, 122, 0.1);
+  transition: 0.2s ease;
+}
+
+/* ===== ACTIONS ===== */
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.updateBtn {
+  text-decoration: none;
+  color: #d4af7a;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.updateBtn:hover {
+  text-decoration: underline;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: #e53935;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.deleteBtn:hover {
+  opacity: 0.7;
+}
+
+/* ===== ADD BUTTON ===== */
+
+.addBtn {
+  margin-top: 30px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #d4af7a, #c49b5f);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 122, 0.4);
+}

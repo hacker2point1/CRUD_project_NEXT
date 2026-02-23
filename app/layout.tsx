@@ -3,9 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/redux/provider/providers";
 import { Toaster } from "sonner";
-import "@/app/sonner/sonner.css";
+// import "@/app/sonner/sonner.css";
 import LogOut from "./auth/logOut/page";
 import Navbar from "@/component/layout/navbar/navbar";
+import LayoutWrapper from "@/component/layout/layoutWrapper/layoutWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,12 +33,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        
         <Providers>
+          <LayoutWrapper>
           <Toaster richColors position="top-center" duration={3000} />
-          <Navbar />
+          {/* <Navbar /> */}
           {children}
           {/* <LogOut/> */}
+           </LayoutWrapper>
         </Providers>
+       
       </body>
     </html>
   );
