@@ -74,3 +74,9 @@
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(212, 175, 122, 0.4);
 }
+.buttonContainer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}

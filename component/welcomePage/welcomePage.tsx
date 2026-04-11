@@ -44,12 +44,20 @@ export default function WelcomePage() {
           Manage your products professionally.
         </p>
 
+<div className={styles.buttonContainer}>
         <button
           className={styles.button}
           onClick={() => router.push("/crud/productlist")}
         >
-          Go To Dashboard
+          Product List
         </button>
+        <button
+          className={styles.button}
+          onClick={() => router.push("/auth/signIn")}
+        >
+          Sign In
+        </button>
+        </div>
       </div>
     </div>
   );

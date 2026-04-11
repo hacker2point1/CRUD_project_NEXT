@@ -6,6 +6,7 @@ export const endpoints = {
     updatePassword:`auth/update-password`,
     resetEmail : `/auth/reset-password-link`,
     resetLink : `/auth/reset-password`,
+    profileDetails:"/auth/profile"
   },
   product: {
     createProduct: `api/post/create`,
@@ -23,6 +24,7 @@ export const endpoint = [
   endpoints.auth.updatePassword,
   endpoints.auth.resetEmail,
   endpoints.auth.resetLink,
+  endpoints.auth.profileDetails,
 
   //product endpoints
   endpoints.product.createProduct,

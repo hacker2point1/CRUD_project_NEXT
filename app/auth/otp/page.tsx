@@ -52,7 +52,46 @@ export default function OtpVerify() {
         }
     };
 
-    // return (
+    
+    return (
+  <div className={styles.pageWrapper}>
+    <div className={styles.card}>
+      <h2 className={styles.title}>OTP Verification</h2>
+
+      <p className={styles.subtitle}>
+        OTP sent to <span className={styles.email}>{email}</span>
+      </p>
+
+      <p className={styles.helperText}>Enter your OTP below</p>
+
+      <form onSubmit={handleSubmit}>
+        <div className={styles.otpContainer}>
+          {Array.from({ length: 6 }).map((_, index) => (
+            <input
+              key={index}
+              ref={(el) => (inputsRef.current[index] = el)}
+              type="text"
+              maxLength="1"
+              onChange={(e) => handleChange(e, index)}
+              className={styles.otpInput}
+            />
+          ))}
+        </div>
+
+        <button type="submit" className={styles.button}>
+          Verify OTP
+        </button>
+      </form>
+    </div>
+  </div>
+);
+}
+
+
+
+
+
+// return (
     //     <div style={{ textAlign: "center", marginTop: "40px" }}>
     //         <h2>OTP Verification</h2>
 
@@ -95,37 +134,3 @@ export default function OtpVerify() {
     //         </form>
     //     </div>
     // );
-
-    return (
-  <div className={styles.pageWrapper}>
-    <div className={styles.card}>
-      <h2 className={styles.title}>OTP Verification</h2>
-
-      <p className={styles.subtitle}>
-        OTP sent to <span className={styles.email}>{email}</span>
-      </p>
-
-      <p className={styles.helperText}>Enter your OTP below</p>
-
-      <form onSubmit={handleSubmit}>
-        <div className={styles.otpContainer}>
-          {Array.from({ length: 6 }).map((_, index) => (
-            <input
-              key={index}
-              ref={(el) => (inputsRef.current[index] = el)}
-              type="text"
-              maxLength="1"
-              onChange={(e) => handleChange(e, index)}
-              className={styles.otpInput}
-            />
-          ))}
-        </div>
-
-        <button type="submit" className={styles.button}>
-          Verify OTP
-        </button>
-      </form>
-    </div>
-  </div>
-);
-}

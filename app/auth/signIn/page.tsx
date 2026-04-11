@@ -89,11 +89,11 @@ export default function Login() {
             Login
           </button>
 
-          <div className={styles.linkText}>
+          {/* <div className={styles.linkText}>
             <Link href="/auth/updatePassword" className={styles.link}>
               Update Password?
             </Link>
-          </div>
+          </div> */}
 
           <div className={styles.linkText}>
             <Link href="/auth/resetEmail" className={styles.link}>

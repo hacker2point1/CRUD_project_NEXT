@@ -45,12 +45,12 @@ export default function ResetPassword() {
         passwordData
       );
 
-      if (response?.data?.status === 200) {
+      if (response?.data?.status === true) {
         toast.success(response.data.message);
-        router.push("/auth/signIn");
         reset();
+        router.push("/auth/signIn");
       } else {
-        toast.error(response.data.message);
+        toast.error(response.data.message || "Failed to update password");
       }
     } catch (err: any) {
       toast.error("Failed to update password");

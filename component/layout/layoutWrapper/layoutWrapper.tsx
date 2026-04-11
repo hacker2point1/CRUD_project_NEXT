@@ -11,7 +11,7 @@ export default function LayoutWrapper({
 }) {
   const pathname = usePathname();
 
-  const hideRoutes = ["/auth/signUp", "/auth/signIn" , "/auth/resetEmail"];
+  const hideRoutes = ["/", "/auth/signUp", "/auth/signIn" , "/auth/resetEmail", "/auth/otp"];
   const shouldHide = hideRoutes.includes(pathname);
 
 
